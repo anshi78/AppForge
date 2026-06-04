@@ -26,7 +26,7 @@ export async function syncEntities(projectId: string, entities: EntityConfig[]) 
         await prisma.entity.update({
           where: { id: existing.id },
           data: {
-            schema: entityConfig.fields as unknown as Record<string, unknown>[],
+            schema: entityConfig.fields as any,
           },
         });
 
@@ -39,7 +39,7 @@ export async function syncEntities(projectId: string, entities: EntityConfig[]) 
         await prisma.entity.create({
           data: {
             name: entityConfig.name,
-            schema: entityConfig.fields as unknown as Record<string, unknown>[],
+            schema: entityConfig.fields as any,
             projectId,
           },
         });
@@ -139,7 +139,7 @@ export async function listEntities(projectId: string) {
     orderBy: { createdAt: "asc" },
   });
 
-  return entities.map((e) => ({
+  return entities.map((e: any) => ({
     id: e.id,
     name: e.name,
     fields: (e.schema as unknown as FieldConfig[]) || [],

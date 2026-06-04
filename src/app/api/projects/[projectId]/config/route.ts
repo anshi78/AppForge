@@ -56,7 +56,7 @@ export async function PUT(
     // Update project config
     await prisma.project.update({
       where: { id: projectId },
-      data: { config: result.config as unknown as Record<string, unknown> },
+      data: { config: result.config as any },
     });
 
     // Sync entity schemas

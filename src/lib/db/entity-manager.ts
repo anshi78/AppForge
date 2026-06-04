@@ -22,7 +22,7 @@ export async function ensureEntity(
     // Update schema if it changed
     await prisma.entity.update({
       where: { id: existing.id },
-      data: { schema: fields as unknown as Record<string, unknown>[] },
+      data: { schema: fields as any },
     });
     return existing;
   }
@@ -30,7 +30,7 @@ export async function ensureEntity(
   return prisma.entity.create({
     data: {
       name: entityName,
-      schema: fields as unknown as Record<string, unknown>[],
+      schema: fields as any,
       projectId,
     },
   });
@@ -58,7 +58,7 @@ export async function createRecord(
 
   const record = await prisma.entityRecord.create({
     data: {
-      data: validation.data,
+      data: validation.data as any,
       entityId: entity.id,
     },
   });
@@ -139,7 +139,7 @@ export async function updateRecord(
 
   const record = await prisma.entityRecord.update({
     where: { id: recordId },
-    data: { data: mergedData },
+    data: { data: mergedData as any },
   });
 
   await prisma.auditLog.create({
@@ -245,7 +245,7 @@ export async function queryRecords(
     prisma.entityRecord.count({ where }),
   ]);
 
-  const data = records.map((r) => ({
+  const data = records.map((r: any) => ({
     id: r.id,
     ...(r.data as Record<string, unknown>),
     createdAt: r.createdAt,

@@ -116,8 +116,8 @@ function buildStringValidator(field: FieldConfig): z.ZodString {
   return schema;
 }
 
-function buildNumberValidator(field: FieldConfig): z.ZodNumber {
-  let schema = z.number({ coerce: true });
+function buildNumberValidator(field: FieldConfig): z.ZodTypeAny {
+  let schema = z.coerce.number();
 
   if (field.validation?.min !== undefined) {
     schema = schema.min(field.validation.min, {

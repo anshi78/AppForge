@@ -18,7 +18,11 @@ const AppMetaSchema = z.object({
   name: z.string().min(1).default("Untitled App"),
   description: z.string().optional().default(""),
   version: z.string().optional().default("1.0.0"),
-  theme: ThemeConfigSchema.optional().default({}),
+  theme: ThemeConfigSchema.optional().default({
+    primaryColor: "#6366f1",
+    accentColor: "#8b5cf6",
+    mode: "dark",
+  }),
   logo: z.string().optional(),
 });
 
@@ -71,7 +75,12 @@ const EntityConfigSchema = z.object({
   displayName: z.string().optional(),
   icon: z.string().optional(),
   fields: z.array(FieldConfigSchema).default([]),
-  permissions: PermissionConfigSchema.optional().default({}),
+  permissions: PermissionConfigSchema.optional().default({
+    create: true,
+    read: true,
+    update: true,
+    delete: true,
+  }),
 });
 
 const LayoutConfigSchema = z.object({
@@ -86,9 +95,9 @@ const ComponentConfigSchema: z.ZodType<Record<string, unknown>> = z.object({
   type: z.string().default("unknown"),
   entity: z.string().optional(),
   title: z.string().optional(),
-  props: z.record(z.unknown()).optional().default({}),
+  props: z.record(z.string(), z.unknown()).optional().default({}),
   children: z.lazy(() => z.array(ComponentConfigSchema)).optional(),
-  style: z.record(z.string()).optional(),
+  style: z.record(z.string(), z.string()).optional(),
   visible: z.boolean().optional().default(true),
   i18nKey: z.string().optional(),
 }).passthrough();
@@ -98,7 +107,7 @@ const PageConfigSchema = z.object({
   route: z.string().min(1).default("/unnamed"),
   title: z.string().optional(),
   icon: z.string().optional(),
-  layout: LayoutConfigSchema.optional().default({}),
+  layout: LayoutConfigSchema.optional().default({ type: "single" }),
   components: z.array(ComponentConfigSchema).default([]),
   showInNav: z.boolean().optional().default(true),
 });
@@ -117,7 +126,7 @@ const WorkflowConditionSchema = z.object({
 
 const WorkflowActionSchema = z.object({
   type: z.enum(["create_record", "update_record", "delete_record", "send_notification", "webhook", "transform_data", "log"]).default("log"),
-  config: z.record(z.unknown()).default({}),
+  config: z.record(z.string(), z.unknown()).default({}),
 });
 
 const WorkflowConfigSchema = z.object({
@@ -132,11 +141,20 @@ const WorkflowConfigSchema = z.object({
 const I18nConfigSchema = z.object({
   defaultLocale: z.string().default("en"),
   locales: z.array(z.string()).default(["en"]),
-  translations: z.record(z.record(z.string())).default({}),
+  translations: z.record(z.string(), z.record(z.string(), z.string())).default({}),
 });
 
 const AppConfigSchema = z.object({
-  app: AppMetaSchema.default({ name: "Untitled App" }),
+  app: AppMetaSchema.default({
+    name: "Untitled App",
+    description: "",
+    version: "1.0.0",
+    theme: {
+      primaryColor: "#6366f1",
+      accentColor: "#8b5cf6",
+      mode: "dark",
+    },
+  }),
   entities: z.array(EntityConfigSchema).default([]),
   pages: z.array(PageConfigSchema).default([]),
   workflows: z.array(WorkflowConfigSchema).optional().default([]),

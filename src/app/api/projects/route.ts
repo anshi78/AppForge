@@ -56,7 +56,7 @@ export async function POST(req: Request) {
       data: {
         name,
         description: description || "",
-        config: validatedConfig as Record<string, unknown>,
+        config: validatedConfig as any,
         userId,
       },
     });

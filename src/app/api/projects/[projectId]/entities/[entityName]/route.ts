@@ -45,7 +45,7 @@ export async function GET(
       search: queryParams.search,
     });
 
-    return successResponse(result.data, result.meta as unknown as Record<string, unknown>);
+    return successResponse(result.data, result.meta);
   } catch (error) {
     return errorResponse(error);
   }

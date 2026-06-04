@@ -21,7 +21,7 @@ export function RenderEngine({ page, projectId }: RenderEngineProps) {
   return (
     <div className="animate-fadeIn">
       {page.title && (
-        <h1 className="mb-6 text-2xl font-bold text-white">{page.title}</h1>
+        <h1 className="mb-6 text-2xl font-bold text-slate-900">{page.title}</h1>
       )}
       <LayoutRenderer layout={layout}>
         {page.components

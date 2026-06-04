@@ -87,54 +87,54 @@ export default function DashboardWidget({ config, projectId }: DashboardWidgetPr
   }
 
   const colors = [
-    "from-indigo-500/20 to-indigo-600/5 border-indigo-500/20",
-    "from-violet-500/20 to-violet-600/5 border-violet-500/20",
-    "from-emerald-500/20 to-emerald-600/5 border-emerald-500/20",
-    "from-amber-500/20 to-amber-600/5 border-amber-500/20",
-    "from-rose-500/20 to-rose-600/5 border-rose-500/20",
-    "from-cyan-500/20 to-cyan-600/5 border-cyan-500/20",
+    "from-indigo-50 to-white border-indigo-100",
+    "from-violet-50 to-white border-violet-100",
+    "from-emerald-50 to-white border-emerald-100",
+    "from-amber-50 to-white border-amber-100",
+    "from-rose-50 to-white border-rose-100",
+    "from-cyan-50 to-white border-cyan-100",
   ];
 
   const textColors = [
-    "text-indigo-300",
-    "text-violet-300",
-    "text-emerald-300",
-    "text-amber-300",
-    "text-rose-300",
-    "text-cyan-300",
+    "text-indigo-600",
+    "text-violet-600",
+    "text-emerald-600",
+    "text-amber-600",
+    "text-rose-600",
+    "text-cyan-600",
   ];
 
   return (
     <div>
       {config.title && (
-        <h3 className="mb-4 text-lg font-semibold text-white">{config.title}</h3>
+        <h3 className="mb-4 text-lg font-semibold text-slate-900">{config.title}</h3>
       )}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat, index) => (
           <div
             key={stat.label}
-            className={`group relative overflow-hidden rounded-2xl border bg-gradient-to-br p-6 
-                        transition-all duration-300 hover:scale-[1.02] hover:shadow-lg
+            className={`group relative overflow-hidden rounded-2xl border bg-gradient-to-br p-6 shadow-sm
+                        transition-all duration-300 hover:scale-[1.02] hover:shadow-md
                         ${colors[index % colors.length]}`}
           >
             {/* Decorative glow */}
-            <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-white/5 blur-2xl 
-                            transition-all group-hover:bg-white/10" />
+            <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-slate-500/5 blur-2xl 
+                            transition-all group-hover:bg-slate-500/10" />
 
             <div className="relative">
-              <p className="text-sm text-gray-400">{stat.label}</p>
+              <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">{stat.label}</p>
               <p className={`mt-2 text-3xl font-bold ${textColors[index % textColors.length]}`}>
                 {typeof stat.value === "number" ? stat.value.toLocaleString() : stat.value}
               </p>
               {stat.change && (
-                <p className="mt-2 text-xs text-emerald-400">
+                <p className="mt-2 text-xs text-emerald-600">
                   {stat.change}
                 </p>
               )}
             </div>
 
             {stat.icon && (
-              <span className="absolute right-4 top-4 text-2xl opacity-50">{stat.icon}</span>
+              <span className="absolute right-4 top-4 text-2xl opacity-40">{stat.icon}</span>
             )}
           </div>
         ))}

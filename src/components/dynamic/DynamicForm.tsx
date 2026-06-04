@@ -32,7 +32,6 @@ export default function DynamicForm({ config, projectId }: DynamicFormProps) {
           );
           if (entity) {
             setFields(entity.fields.filter((f: FieldConfig) => !f.hidden));
-            // Initialize form with defaults
             const defaults: Record<string, unknown> = {};
             entity.fields.forEach((f: FieldConfig) => {
               defaults[f.name] = f.defaultValue ?? getFieldDefault(f.type);
@@ -47,7 +46,6 @@ export default function DynamicForm({ config, projectId }: DynamicFormProps) {
 
   const handleChange = (fieldName: string, value: unknown) => {
     setFormData((prev) => ({ ...prev, [fieldName]: value }));
-    // Clear error on change
     if (errors[fieldName]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -61,7 +59,6 @@ export default function DynamicForm({ config, projectId }: DynamicFormProps) {
     e.preventDefault();
     if (!config.entity) return;
 
-    // Client-side validation
     const newErrors: Record<string, string> = {};
     for (const field of fields) {
       if (field.required && !formData[field.name]) {
@@ -88,7 +85,6 @@ export default function DynamicForm({ config, projectId }: DynamicFormProps) {
 
       if (data.success) {
         setSuccess(true);
-        // Reset form
         const defaults: Record<string, unknown> = {};
         fields.forEach((f) => {
           defaults[f.name] = f.defaultValue ?? getFieldDefault(f.type);
@@ -113,13 +109,13 @@ export default function DynamicForm({ config, projectId }: DynamicFormProps) {
 
   if (loading) {
     return (
-      <div className="glass-card animate-pulse space-y-4 rounded-2xl p-6">
-        <div className="h-6 w-1/3 rounded-lg bg-white/10" />
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm animate-pulse space-y-4">
+        <div className="h-6 w-1/3 rounded-lg bg-slate-100" />
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
             <div key={i} className="space-y-2">
-              <div className="h-4 w-1/4 rounded bg-white/5" />
-              <div className="h-10 rounded-lg bg-white/5" />
+              <div className="h-4 w-1/4 rounded bg-slate-50" />
+              <div className="h-10 rounded-lg bg-slate-50" />
             </div>
           ))}
         </div>
@@ -129,20 +125,20 @@ export default function DynamicForm({ config, projectId }: DynamicFormProps) {
 
   if (!config.entity) {
     return (
-      <div className="glass-card rounded-2xl p-6">
-        <p className="text-sm text-amber-400/80">⚠ Form component requires an entity reference.</p>
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <p className="text-sm font-semibold text-amber-600">⚠ Form component requires an entity reference.</p>
       </div>
     );
   }
 
   return (
-    <div className="glass-card rounded-2xl p-6">
+    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-6">
       {config.title && (
-        <h3 className="mb-6 text-lg font-semibold text-white">{config.title}</h3>
+        <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">{config.title}</h3>
       )}
 
       {success && (
-        <div className="mb-4 flex items-center gap-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 px-4 py-3 text-sm text-emerald-300 animate-fadeIn">
+        <div className="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs font-bold text-emerald-800 animate-fadeIn">
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
@@ -164,14 +160,14 @@ export default function DynamicForm({ config, projectId }: DynamicFormProps) {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 w-full rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 px-6 py-3 
-                     text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 
-                     transition-all duration-200 hover:shadow-indigo-500/40 hover:brightness-110
+          className="mt-2 w-full rounded-xl bg-blue-600 px-6 py-3 
+                     text-xs font-bold text-white shadow-md shadow-blue-500/10 
+                     transition-colors hover:bg-blue-700
                      disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {submitting ? (
             <span className="flex items-center justify-center gap-2">
-              <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
+              <svg className="h-4 w-4 animate-spin text-white" viewBox="0 0 24 24" fill="none">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
               </svg>
@@ -188,40 +184,37 @@ export default function DynamicForm({ config, projectId }: DynamicFormProps) {
 
 // ─── Field Renderer ────────────────────────────────────────────────────────────
 
-function FieldRenderer({
-  field,
-  value,
-  error,
-  onChange,
-}: {
+interface FieldRendererProps {
   field: FieldConfig;
   value: unknown;
   error?: string;
   onChange: (value: unknown) => void;
-}) {
+}
+
+function FieldRenderer({ field, value, error, onChange }: FieldRendererProps) {
   const label = field.label || field.name;
-  const inputClasses = `w-full rounded-xl bg-white/5 border px-4 py-2.5 text-sm text-white 
-    placeholder:text-gray-500 transition-all duration-200 focus:outline-none focus:ring-2
+  const inputClasses = `w-full rounded-xl bg-slate-50 border px-4 py-2.5 text-sm text-slate-800 
+    placeholder:text-slate-400 transition-all duration-200 focus:outline-none focus:ring-2 focus:bg-white
     ${error
-      ? "border-red-500/50 focus:ring-red-500/30"
-      : "border-white/10 focus:border-indigo-500/50 focus:ring-indigo-500/20"
+      ? "border-red-400 focus:ring-red-500/20 focus:border-red-500"
+      : "border-slate-200 focus:border-blue-500 focus:ring-blue-500/20"
     }`;
 
   return (
     <div className="space-y-1.5">
-      <label className="block text-sm font-medium text-gray-300">
+      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
         {label}
-        {field.required && <span className="ml-1 text-red-400">*</span>}
+        {field.required && <span className="ml-1 text-red-500">*</span>}
       </label>
 
       {field.description && (
-        <p className="text-xs text-gray-500">{field.description}</p>
+        <p className="text-xs text-slate-400">{field.description}</p>
       )}
 
       {renderInput(field, value, onChange, inputClasses)}
 
       {error && (
-        <p className="text-xs text-red-400 animate-fadeIn">{error}</p>
+        <p className="text-xs font-semibold text-red-600 animate-fadeIn">{error}</p>
       )}
     </div>
   );
@@ -255,7 +248,7 @@ function renderInput(
           readOnly={field.readOnly}
           min={field.validation?.min}
           max={field.validation?.max}
-          onChange={(e) => onChange(Number(e.target.value))}
+          onChange={(e) => onChange(e.target.value ? Number(e.target.value) : "")}
         />
       );
 
@@ -269,10 +262,10 @@ function renderInput(
               onChange={(e) => onChange(e.target.checked)}
               className="peer sr-only"
             />
-            <div className="h-6 w-11 rounded-full bg-white/10 peer-checked:bg-indigo-500 transition-colors" />
-            <div className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white transition-transform peer-checked:translate-x-5" />
+            <div className="h-6 w-11 rounded-full bg-slate-200 peer-checked:bg-blue-600 transition-colors" />
+            <div className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform peer-checked:translate-x-5" />
           </div>
-          <span className="text-sm text-gray-300">{value ? "Yes" : "No"}</span>
+          <span className="text-xs font-semibold text-slate-700">{value ? "Yes" : "No"}</span>
         </label>
       );
 
@@ -301,13 +294,13 @@ function renderInput(
     case "select":
       return (
         <select
-          className={className}
+          className={`${className} cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M7%209l3%203%203-3%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[length:1.25rem_1.25rem] bg-[right_0.5rem_center] bg-no-repeat pr-10`}
           value={String(value || "")}
           onChange={(e) => onChange(e.target.value)}
         >
-          <option value="">Select...</option>
+          <option value="" className="text-slate-800 bg-white">Select...</option>
           {field.options?.map((opt) => (
-            <option key={opt.value} value={opt.value}>
+            <option key={opt.value} value={opt.value} className="text-slate-800 bg-white">
               {opt.label}
             </option>
           ))}
@@ -331,10 +324,10 @@ function renderInput(
                       : [...current, opt.value]
                   );
                 }}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-all
+                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all duration-150
                   ${selected
-                    ? "border-indigo-500/50 bg-indigo-500/20 text-indigo-300"
-                    : "border-white/10 bg-white/5 text-gray-400 hover:border-white/20"
+                    ? "border-blue-500 bg-blue-50 text-blue-700"
+                    : "border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:text-slate-700"
                   }`}
               >
                 {opt.label}
@@ -373,15 +366,15 @@ function renderInput(
         <div className="flex items-center gap-3">
           <input
             type="color"
-            className="h-10 w-10 cursor-pointer rounded-lg border-0 bg-transparent"
-            value={String(value || "#6366f1")}
+            className="h-10 w-10 cursor-pointer rounded-lg border border-slate-200 bg-transparent p-0"
+            value={String(value || "#2563eb")}
             onChange={(e) => onChange(e.target.value)}
           />
           <input
             type="text"
             className={className}
             value={String(value || "")}
-            placeholder="#6366f1"
+            placeholder="#2563eb"
             onChange={(e) => onChange(e.target.value)}
           />
         </div>

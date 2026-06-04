@@ -18,10 +18,10 @@ export class AppError extends Error {
 /**
  * Create a success response.
  */
-export function successResponse<T>(data: T, meta?: Record<string, unknown>, status = 200) {
+export function successResponse<T>(data: T, meta?: ApiResponse["meta"], status = 200) {
   const body: ApiResponse<T> = { success: true, data };
   if (meta) {
-    body.meta = meta as ApiResponse["meta"];
+    body.meta = meta;
   }
   return NextResponse.json(body, { status });
 }
